@@ -1,6 +1,15 @@
+<p align="center">
+  <img src="./light.svg" alt="skills.video logo" width="320" />
+</p>
+
 # video-skills
 
-A standalone repository for two Codex skills targeting the `skills.video` Open Platform API:
+A collection of skills for the `skills.video` Open Platform API.
+This repository is built specifically to provide reusable `skills.video` skills.
+
+[中文说明](./README.zh-CN.md)
+
+Currently included:
 
 - `skills-video-create-video`
 - `skills-video-create-image`
