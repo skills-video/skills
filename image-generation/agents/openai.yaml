@@ -1,0 +1,4 @@
+interface:
+  display_name: "image-generation"
+  short_description: "Access the world's leading models in one place to produce images"
+  default_prompt: "Use $image-generation to create images of {subject}."

@@ -1,18 +1,18 @@
 ---
-name: "ai-video-skills"
-description: Build and execute skills.video video generation REST requests from OpenAPI specs. Use when user needs to create, debug, or document video generation calls on open.skills.video.
+name: "image-generation"
+description: Build and execute skills.video image generation REST requests from OpenAPI specs. Use when user needs to create, debug, or document image generation calls on open.skills.video.
 ---
 
-# ai-video-skills
+# image-generation
 
 ## Overview
-Use this skill to turn OpenAPI definitions into working video-generation API calls for `skills.video`.
+Use this skill to turn OpenAPI definitions into working image-generation API calls for `skills.video`.
 Prefer deterministic extraction from `openapi.json` instead of guessing fields.
 
 ## Workflow
 1. Check API key and bootstrap environment on first use.
 2. Identify the active spec.
-3. Select the SSE endpoint pair for a video model.
+3. Select the SSE endpoint pair for an image model.
 4. Extract request schema and generate a payload template.
 5. Execute `POST /generation/sse/...` as default and keep the stream open.
 6. If SSE does not reach terminal completion, poll `GET /generation/{id}` to terminal status.
@@ -45,8 +45,8 @@ Load the most specific OpenAPI first.
 - Fall back to platform-level `openapi.json`.
 - Use `references/open-platform-api.md` for base URL, auth, and async lifecycle.
 
-## 2) Select a video endpoint
-If `docs.json` exists, derive video endpoints from the `Videos` navigation group.
+## 2) Select an image endpoint
+If `docs.json` exists, derive image endpoints from the `Images` navigation group.
 Use `default_endpoints` from the script output as the primary list (SSE first).
 
 ```bash
@@ -56,8 +56,8 @@ python scripts/inspect_openapi.py \
   --list-endpoints
 ```
 
-When `docs.json` is unavailable, pass a known endpoint directly (for example `/generation/sse/kling-ai/kling-v2.6`).
-Use `references/video-model-endpoints.md` as a snapshot list.
+When `docs.json` is unavailable, pass a known endpoint directly (for example `/generation/sse/google/nano-banana-pro`).
+Use `references/image-model-endpoints.md` as a snapshot list.
 
 ## 3) Extract schema and build payload
 Inspect endpoint details and generate a request template from required/default fields.
@@ -65,7 +65,7 @@ Inspect endpoint details and generate a request template from required/default f
 ```bash
 python scripts/inspect_openapi.py \
   --openapi /abs/path/to/openapi.json \
-  --endpoint /generation/sse/kling-ai/kling-v2.6 \
+  --endpoint /generation/sse/google/nano-banana-pro \
   --include-template
 ```
 
@@ -78,8 +78,8 @@ Prefer the helper script. It creates via SSE and keeps streaming; if stream ends
 
 ```bash
 python scripts/create_and_wait.py \
-  --sse-endpoint /generation/sse/kling-ai/kling-v2.6 \
-  --payload '{"prompt":"A cinematic dolly shot of neon city rain at night"}' \
+  --sse-endpoint /generation/sse/google/nano-banana-pro \
+  --payload '{"prompt":"Minimal product photo of a matte black coffee grinder on white background"}' \
   --poll-timeout 900 \
   --poll-interval 3
 ```
@@ -159,4 +159,4 @@ If unknown, explicitly note this in output and choose conservative client defaul
 - `scripts/create_and_wait.py`: create via SSE and auto-fallback to polling when stream does not reach terminal status
 - `scripts/wait_generation.py`: poll generation status until terminal completion and return final response
 - `references/open-platform-api.md`: SSE-first lifecycle, fallback polling, retry baseline
-- `references/video-model-endpoints.md`: current video endpoint snapshot from `docs.json`
+- `references/image-model-endpoints.md`: current image endpoint snapshot from `docs.json`

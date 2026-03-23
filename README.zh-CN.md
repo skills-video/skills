@@ -11,13 +11,13 @@
 
 当前包含：
 
-- `ai-video-skills`
-- `ai-image-skills`
+- `video-generation`
+- `image-generation`
 
 ## 安装
 
 ```bash
-npx skills add chuyun/ai-skills
+npx skills add skills-video/skills
 ```
 
 ## 首次配置 API Key
@@ -52,5 +52,5 @@ curl -X GET "https://open.skills.video/api/v1/credits" \
 
 ### 在 Codex 中调用技能
 
-- `Use $ai-video-skills to ...`
-- `Use $ai-image-skills to ...`
+- `Use $image-generation to ...`
+- `Use $video-generation to ...`

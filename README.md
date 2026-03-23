@@ -11,13 +11,13 @@ This repository is built specifically to provide reusable `skills.video` skills.
 
 Currently included:
 
-- `ai-video-skills`
-- `ai-image-skills`
+- `image-generation`
+- `video-generation`
 
 ## Install
 
 ```bash
-npx skills add chuyun/ai-skills
+npx skills add skills-video/skills
 ```
 
 ## First-time API key setup
@@ -52,5 +52,5 @@ curl -X GET "https://open.skills.video/api/v1/credits" \
 
 ### Invoke skills in Codex
 
-- `Use $ai-video-skills to ...`
-- `Use $ai-image-skills to ...`
+- `Use $image-generation to ...`
+- `Use $video-generation to ...`
