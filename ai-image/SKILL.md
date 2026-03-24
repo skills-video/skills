@@ -1,9 +1,9 @@
 ---
-name: "image-generation"
+name: "ai-image"
 description: Build and execute skills.video image generation REST requests from OpenAPI specs. Use when user needs to create, debug, or document image generation calls on open.skills.video.
 ---
 
-# image-generation
+# ai-image
 
 ## Overview
 Use this skill to turn OpenAPI definitions into working image-generation API calls for `skills.video`.

@@ -1,9 +1,9 @@
 ---
-name: "video-generation"
+name: "ai-video"
 description: Build and execute skills.video video generation REST requests from OpenAPI specs. Use when user needs to create, debug, or document video generation calls on open.skills.video.
 ---
 
-# video-generation
+# ai-video
 
 ## Overview
 Use this skill to turn OpenAPI definitions into working video-generation API calls for `skills.video`.

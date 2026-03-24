@@ -11,8 +11,8 @@
 
 当前包含：
 
-- `video-generation`
-- `image-generation`
+- `ai-video`
+- `ai-image`
 
 ## 安装
 
@@ -52,5 +52,5 @@ curl -X GET "https://open.skills.video/api/v1/credits" \
 
 ### 在 Codex 中调用技能
 
-- `Use $image-generation to ...`
-- `Use $video-generation to ...`
+- `Use $ai-image to ...`
+- `Use $ai-video to ...`

@@ -11,8 +11,8 @@ This repository is built specifically to provide reusable `skills.video` skills.
 
 Currently included:
 
-- `image-generation`
-- `video-generation`
+- `ai-image`
+- `ai-video`
 
 ## Install
 
@@ -52,5 +52,5 @@ curl -X GET "https://open.skills.video/api/v1/credits" \
 
 ### Invoke skills in Codex
 
-- `Use $image-generation to ...`
-- `Use $video-generation to ...`
+- `Use $ai-image to ...`
+- `Use $ai-video to ...`

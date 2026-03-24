@@ -1,4 +1,0 @@
-interface:
-  display_name: "video-generations"
-  short_description: "Access the world's leading models in one place to produce videos"
-  default_prompt: "Use $video-generation to create videos of {subject}."
