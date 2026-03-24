@@ -1,6 +1,7 @@
 ---
 name: "ai-video"
 description: Build and execute skills.video video generation REST requests from OpenAPI specs. Use when user needs to create, debug, or document video generation calls on open.skills.video.
+metadata: {"openclaw":{"requires":{"env":["SKILLS_VIDEO_API_KEY"]},"primaryEnv":"SKILLS_VIDEO_API_KEY"}}
 ---
 
 # ai-video
@@ -8,6 +9,38 @@ description: Build and execute skills.video video generation REST requests from 
 ## Overview
 Use this skill to turn OpenAPI definitions into working video-generation API calls for `skills.video`.
 Prefer deterministic extraction from `openapi.json` instead of guessing fields.
+
+## Prerequisites
+1. Obtain an API key at: `https://skills.video/dashboard/developer`
+2. Configure `SKILLS_VIDEO_API_KEY` before using the skill.
+
+Preferred OpenClaw setup:
+
+- Open the skill settings for `ai-video`
+- Add an environment variable named `SKILLS_VIDEO_API_KEY`
+- Paste the API key as its value
+
+Equivalent config shape:
+
+```json
+{
+  "skills": {
+    "entries": {
+      "ai-video": {
+        "enabled": true,
+        "env": {
+          "SKILLS_VIDEO_API_KEY": "your_api_key_here"
+        }
+      }
+    }
+  }
+}
+```
+
+Other valid ways to provide the key:
+
+- **Shell**: `export SKILLS_VIDEO_API_KEY="your_api_key_here"`
+- **Tool-specific env config**: any runtime that injects `SKILLS_VIDEO_API_KEY`
 
 ## Workflow
 1. Check API key and bootstrap environment on first use.
@@ -28,9 +61,7 @@ python scripts/ensure_api_key.py
 
 If `ok` is `false`, tell the user to:
 
-- Open `https://skills.video/dashboard/developer` and log in
-- Click `Create API Key`
-- Export the key as `SKILLS_VIDEO_API_KEY`
+- Follow the setup in `Prerequisites`
 
 Example:
 

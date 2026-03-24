@@ -22,22 +22,56 @@ npx skills add skills-video/skills
 
 ## 首次配置 API Key
 
-首次调用前，请先配置 `SKILLS_VIDEO_API_KEY`：
+首次调用前，请先完成以下步骤：
 
-1. 打开 `[https://skills.video/dashboard/developer](https://skills.video/dashboard/developer)` 并登录。
-2. 点击 `Create API Key`。
-3. 在终端导出环境变量：
+1. 在 `https://skills.video/dashboard/developer` 获取 API Key。
+2. 配置 `SKILLS_VIDEO_API_KEY`。
+
+推荐 OpenClaw 配置方式：
+
+- 打开 `ai-image` 或 `ai-video` 的技能设置页。
+- 新增环境变量 `SKILLS_VIDEO_API_KEY`。
+- 将 API Key 粘贴为该变量值。
+
+等价配置结构：
+
+```json
+{
+  "skills": {
+    "entries": {
+      "ai-image": {
+        "enabled": true,
+        "env": {
+          "SKILLS_VIDEO_API_KEY": "your_api_key_here"
+        }
+      },
+      "ai-video": {
+        "enabled": true,
+        "env": {
+          "SKILLS_VIDEO_API_KEY": "your_api_key_here"
+        }
+      }
+    }
+  }
+}
+```
+
+其他可用方式：
+
+- Shell：
 
 ```bash
 export SKILLS_VIDEO_API_KEY="<YOUR_API_KEY>"
 ```
 
-如需持久化到 zsh：
+- 持久化到 zsh：
 
 ```bash
 echo 'export SKILLS_VIDEO_API_KEY="<YOUR_API_KEY>"' >> ~/.zshrc
 source ~/.zshrc
 ```
+
+- 运行时注入：任何可注入 `SKILLS_VIDEO_API_KEY` 的工具级环境配置。
 
 ## 使用方式
 
