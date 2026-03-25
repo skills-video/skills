@@ -1,7 +1,32 @@
 ---
-name: "ai-video"
+name: ai-video
 description: Build and execute skills.video video generation REST requests from OpenAPI specs. Use when user needs to create, debug, or document video generation calls on open.skills.video.
-metadata: {"openclaw":{"requires":{"env":["SKILLS_VIDEO_API_KEY"]},"primaryEnv":"SKILLS_VIDEO_API_KEY"}}
+license: MIT
+metadata:
+  openclaw:
+    author: skills-video
+    os:
+      - linux
+      - darwin
+    requires:
+      env:
+        - SKILLS_VIDEO_API_KEY
+      bins:
+        - python3
+        - curl
+    primaryEnv: SKILLS_VIDEO_API_KEY
+    cliHelp: |
+      Configure API key:
+      export SKILLS_VIDEO_API_KEY="your_api_key_here"
+      Verify:
+      python scripts/ensure_api_key.py
+    config:
+      stateDirs:
+        - ~/.openclaw
+      example: "Required env vars: SKILLS_VIDEO_API_KEY. Store the key in OpenClaw skill env or shell env and do not hardcode it in files."
+    links:
+      repository: https://github.com/skills-video/skills
+      homepage: https://skills.video
 ---
 
 # ai-video
